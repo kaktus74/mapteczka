@@ -1,0 +1,28 @@
+delimiters "$","$"
+
+const(r) ::= <<
+    public static final String $r.klucz$ = "$r.zrodlo$";
+
+>>
+
+put(r) ::= <<
+  .put("$r.cel$",dane.get("$r.zrodlo$"))
+
+>>
+
+klasaMapujaca(pakiet, klasa, reguly) ::= <<package $pakiet$;
+
+import eu.zadrozni.mapteczka.Mapowanie;
+
+public class $klasa$ implements Mapowanie {
+
+   $reguly:const()$
+
+    @Override
+    Map<String, String> mapuj(Map<String, String> dane) {
+      $reguly:put()$
+    }
+
+}
+>>
+
